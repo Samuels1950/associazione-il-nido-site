@@ -5,29 +5,12 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { img } from '../lib/images';
 import { CONTACT } from '../data/site';
+import { WEEK as week, UPDATED } from '../data/week';
 
 const hero = img('home-hero.webp');
 const heroPre = await getImage({ src: hero, width: 900, format: 'webp' });
 
-// La settimana al Nido: one entry per day, in order.
-const week = [
-  { day: 'Lunedì', items: [
-    ['16.00 – 16.45', 'Musicalità 0–12 mesi'],
-    ['16.45 – 17.30', 'Musicalità 12–24 mesi'],
-    ['17.30 – 18.15', 'Musicalità 24–36 mesi'],
-  ] },
-  { day: 'Martedì', items: [
-    ['9.30 – 11.00', 'Yoga gravidanza'],
-    ['11.00 – 12.30', 'Yoga mamme e bimbi'],
-  ] },
-  { day: 'Mercoledì', items: [
-    ['11.00 – 13.00', 'Spazio Mamma'],
-    ['18.00 – 20.30', 'Corso preparto Carpe Diem'],
-  ] },
-  { day: 'Venerdì', items: [
-    ['11.00 – 13.00', 'English Mother Baby Circle'],
-  ] },
-];
+// La settimana al Nido comes from src/data/week.ts.
 
 // Flyers, each once (the WordPress page showed "Yoga mamme e bimbi" twice).
 const flyers = [
@@ -69,7 +52,7 @@ const rooms = [
   <section class="week" id="settimana" aria-labelledby="settimana-title">
     <div class="wrap">
       <h2 id="settimana-title">La settimana al Nido</h2>
-      <p class="note">Informazioni e prenotazioni su WhatsApp <a href={CONTACT.whatsappHref}><strong>{CONTACT.whatsapp}</strong></a></p>
+      <p class="note">Orari aggiornati a {UPDATED.label}. Informazioni e prenotazioni su WhatsApp <a href={CONTACT.whatsappHref}><strong>{CONTACT.whatsapp}</strong></a></p>
       <div class="week-grid">
         {week.map((d) => (
           <div class="day">

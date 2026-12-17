@@ -1,5 +1,5 @@
 // Structured data (schema.org) for search engines, carried over from the WordPress site
-// (Rank Math settings, November 2026). The blog-style "Article" and "author" entries and the
+// (Rank Math settings, November 2026); described as a non-profit association since 17 December 2026. The blog-style "Article" and "author" entries and the
 // site-search action were left out: the static site has no posts, authors or search.
 import { SITE_NAME, CONTACT } from '../data/site';
 
@@ -17,7 +17,12 @@ export function structuredData(path: string, page: { title: string; name: string
   const graph: any[] = [
     { '@type': 'Place', '@id': `${root}#place`, address },
     {
-      '@type': ['MedicalClinic', 'Organization'],
+      // An association (non-profit) that runs courses; the birth services belong to the sister site.
+      '@type': ['Organization', 'NGO'],
+      description: 'Associazione senza scopo di lucro a Testaccio, Roma: corsi di preparazione alla nascita, yoga in gravidanza e dopo il parto, musicalità per bambini da 0 a 36 mesi, Spazio Mamma e English Mother Baby Circle.',
+      foundingDate: '1997',
+      areaServed: { '@type': 'City', name: 'Roma' },
+      knowsAbout: ['Corsi preparto', 'Yoga in gravidanza', 'Yoga mamme e bimbi', 'Musicalità 0–36 mesi', 'Casa maternità'],
       '@id': `${root}#organization`,
       name: SITE_NAME,
       url: root,
