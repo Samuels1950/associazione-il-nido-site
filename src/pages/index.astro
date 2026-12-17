@@ -1,0 +1,76 @@
+---
+// Homepage: banner photo, weekly timetable, flyers, map and contact details.
+// Wording copied unchanged from the WordPress homepage (December 2026).
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { img } from '../lib/images';
+import { CONTACT } from '../data/site';
+
+const hero = img('home-hero.webp');
+const heroPre = await getImage({ src: hero, width: 1140, format: 'webp' });
+
+// The flyers under the timetable, in the order they appear (three per row).
+// The "Yoga mamme e bimbi" flyer appears twice on the WordPress page too.
+const flyers = [
+  ['gallery-01.webp', 'Volantino: Carpe Diem, il corso preparto del Nido'],
+  ['gallery-02.webp', 'Volantino: Birthing As A Couple, prenatal classes at Nido'],
+  ['gallery-03.webp', 'Volantino: Yoga Prenatale Estate'],
+  ['gallery-yoga-ormonale.webp', 'Volantino: Yoga ormonale'],
+  ['gallery-yoga-mart.webp', 'Volantino: Yoga in gravidanza'],
+  ['gallery-yoga-dopo-parto.webp', 'Volantino: Yoga mamme e bimbi'],
+  ['gallery-yoga-dopo-parto.webp', 'Volantino: Yoga mamme e bimbi'],
+  ['gallery-spazio-mamma.webp', 'Volantino: Spazio Mamma'],
+  ['gallery-musica.webp', 'Volantino: Musicalità'],
+];
+---
+<Base path="/" bodyClass="boxed home" preload={heroPre.src}>
+  <div class="wrap page-home">
+    <Image class="hero" src={hero} alt="Insegna dell'Associazione il Nido" widths={[600, 900, 1140, 1600]} sizes="(min-width: 1200px) 1102px, 100vw" loading="eager" fetchpriority="high" />
+
+    <h1 class="welcome">BENVENUTI NELL' ABBRACCIO CHE ACCOGLIE</h1>
+
+    <section class="schedule" aria-labelledby="settimana">
+      <h2 id="settimana">LA SETTIMANA AL NIDO:</h2>
+      <p class="day">LUNEDI’</p>
+      <ul>
+        <li><strong>MUSICALITÀ 0-12 mesi </strong>h 16.00 – 16.45</li>
+        <li><strong>MUSICALITÀ 12-24 mesi </strong>h 16.45 – 17.30</li>
+        <li><strong>MUSICALITÀ 24-36 mesi </strong>h 17.30 – 18.15</li>
+      </ul>
+      <p class="day">MARTEDì</p>
+      <ul>
+        <li><strong>YOGA GRAVIDANZA </strong>h 9.30 – 11.00</li>
+        <li><strong>YOGA MAMME E BIMBI </strong>h 11.00 – 12.30</li>
+      </ul>
+      <p class="day">MERCOLEDI’</p>
+      <ul>
+        <li><strong>SPAZIO MAMMA </strong>h 11.00 – 13.00</li>
+        <li><strong>CORSO PREPARTO CARPE DIEM</strong> h 18:00 – 20:30</li>
+      </ul>
+      <p class="day">VENERDI’</p>
+      <ul>
+        <li><strong>ENGLISH MOTHER BABY CIRCLE </strong>h 11:00 – 13:00</li>
+      </ul>
+    </section>
+
+    <div class="flyers">
+      {flyers.map(([file, alt]) => (
+        <Image src={img(file)} alt={alt} widths={[367, 734]} sizes="(min-width: 768px) 367px, 100vw" />
+      ))}
+    </div>
+
+    <iframe class="map" title="Mappa: Via Marmorata 169, Roma" src={CONTACT.mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+    <section class="contact" aria-labelledby="contattaci">
+      <h2 id="contattaci">CONTATTACI</h2>
+      <p>{CONTACT.street}</p>
+      <p>{CONTACT.city}</p>
+      <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+      <p><a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a></p>
+      <p><a href={CONTACT.whatsappHref}>{CONTACT.whatsapp} (WhatsApp)</a></p>
+      <a class="facebook" href={CONTACT.facebook} aria-label="Facebook">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>
+      </a>
+    </section>
+  </div>
+</Base>

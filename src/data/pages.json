@@ -1,0 +1,20 @@
+{
+  "/": {
+    "title": "Il Nido – Casa Maternità Testaccio | Associazione a Roma",
+    "description": "Associazione Il Nido – Casa Maternità Testaccio a Roma: corsi preparto, yoga mamme e bimbi, Spazio Mamma e English Mother Baby Circle. Via Marmorata 169.",
+    "name": "Home",
+    "ogImage": "/assets/img/home-hero.jpg"
+  },
+  "/il-nostro-logo/": {
+    "title": "IL NOSTRO LOGO - Associazione Il Nido e Casa Maternità Testaccio",
+    "description": "“L’ABBRACCIO CHE ACCOGLIE”",
+    "name": "IL NOSTRO LOGO",
+    "ogImage": "/assets/img/logo-img-4005.jpg"
+  },
+  "/nascere-in-casa-maternita/": {
+    "title": "NASCERE IN CASA MATERNITÀ - Associazione Il Nido e Casa Maternità Testaccio",
+    "description": "",
+    "name": "NASCERE IN CASA MATERNITÀ",
+    "ogImage": "/assets/img/casa-cuore.jpg"
+  }
+}

@@ -1,0 +1,38 @@
+# Static test site: keep it out of search engines (remove this block at go-live)
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Security settings sent with every response.
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# How long browsers keep each kind of file.
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/svg+xml "access plus 30 days"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 1 day"
+ExpiresByType application/javascript "access plus 1 day"
+ExpiresByType text/javascript "access plus 1 day"
+</IfModule>
+<IfModule mod_headers.c>
+# Pages: browsers may keep a copy but must check for a newer version each time,
+# so an update is seen at once (an unchanged page is not downloaded again).
+<FilesMatch "\.(html|xml)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+# Files in /_astro/ are kept for a year: see public/_astro/.htaccess.
+</IfModule>

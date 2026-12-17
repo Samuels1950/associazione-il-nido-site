@@ -1,6 +1,6 @@
-# One-time import of the photos from the WordPress site (December 2026).
-# Each line: file name to save as, then the addresses to try in order (largest original first).
-# Used by .github/workflows/import-images.yml, which saves them on the "import" branch.
+# One-time import of the photos from the WordPress site (17 December 2026), kept as a record.
+# Each line: file name it was saved as, then the addresses tried in order (largest original first).
+# The photos were converted to WebP and are now in src/assets/img/ and public/assets/img/.
 home-hero.jpeg https://associazioneilnido.it/wp-content/uploads/2025/12/Generated-Image-September-05-2025-4_33PM.jpeg
 gallery-01.jpeg https://associazioneilnido.it/wp-content/uploads/2025/12/WhatsApp-Image-2025-10-30-at-13.14.44.jpeg
 gallery-02.jpeg https://associazioneilnido.it/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-02-at-14.56.08.jpeg

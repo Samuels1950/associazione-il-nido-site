@@ -1,0 +1,8 @@
+---
+// The year is the year the site was built; GitHub rebuilds the site on 1 January so it moves on by itself.
+import { SITE_NAME } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">Copyright © {year} {SITE_NAME}</div>
+</footer>

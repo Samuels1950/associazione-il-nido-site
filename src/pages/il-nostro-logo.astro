@@ -1,0 +1,33 @@
+---
+// "Il nostro logo". Wording copied unchanged from the WordPress page (December 2026),
+// including the second half of the list, which repeats on the WordPress page too.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { img } from '../lib/images';
+---
+<Base path="/il-nostro-logo/" bodyClass="boxed">
+  <div class="wrap">
+    <article class="box page-logo">
+      <h1>IL NOSTRO LOGO</h1>
+      <Image class="logo-img" src={img('logo-img-4005.webp')} alt="Il logo dell'Associazione il Nido" widths={[211, 422]} sizes="211px" loading="eager" />
+      <h2>IL NOSTRO LOGO ESPRIME</h2>
+      <p><b>“L’ABBRACCIO CHE ACCOGLIE”</b></p>
+      <p>è il piccolino avvolto e protetto tra le braccia della sua mamma</p>
+      <p>è il piccolino avvolto e protetto nella sicurezza del suo nido</p>
+      <p>è il piccolino avvolto e protetto nella pancia della sua mamma</p>
+      <p>è la opulenta pancia della sua mamma con al centro l’ombelico che lo contiene</p>
+      <p>è il morbido seno con il suo capezzolo che lo nutrirà</p>
+      <p>è la luna con la stella o la luna con il sole che rappresenterà le valenze femminili e maschili nella vita</p>
+      <p>è l’embrione appena impiantato circondato dal corion frondosum</p>
+      <p>è il sole dell’alba o del tramonto che si specchia sull’orizzonte delle onde del mare.</p>
+      <p>Soprattutto rappresenta il geroglifico più antico, il semicerchio col puntino, che significa “l’individuo”.</p>
+      <p>Il moto circolare del nostro logo rappresenta e ci accompagna la circolarità del sapere e del sostegno e delle competenze tra i soci del nido</p>
+      <p>è il morbido seno con il suo capezzolo che lo nutrirà</p>
+      <p>è la luna con la stella o la luna con il sole che rappresenterà le valenze femminili e maschili nella vita</p>
+      <p>è l’embrione appena impiantato circondato dal corion frondosum</p>
+      <p>è il sole dell’alba o del tramonto che si specchia sull’orizzonte delle onde del mare.</p>
+      <p>Soprattutto rappresenta il geroglifico più antico, il semicerchio col puntino, che significa “l’individuo”.</p>
+      <p>Il moto circolare del nostro logo rappresenta e ci accompagna la circolarità del sapere e del sostegno e delle competenze tra i soci del nido.</p>
+    </article>
+  </div>
+</Base>

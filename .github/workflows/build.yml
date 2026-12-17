@@ -1,0 +1,48 @@
+# Builds the site on every change to main.
+# If the build fails (for example a misspelt photo name), the change is not published.
+# The finished site goes to the "deploy" branch, which Hostinger publishes automatically.
+name: Build site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Rebuild just after midnight Rome time on 1 January, so the copyright year in the footer
+  # moves on by one. GitHub's clock is UTC: 23:05 UTC on 31 December.
+  schedule:
+    - cron: '5 23 31 12 *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # Build with Rome's clock, so the 1 January rebuild already counts the new year.
+      - run: npm run build
+        env:
+          TZ: Europe/Rome
+
+      - name: Publish the built site to the deploy branch
+        run: |
+          cd dist
+          git init -q -b deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Build of ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" deploy

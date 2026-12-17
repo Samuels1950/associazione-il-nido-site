@@ -1,0 +1,98 @@
+---
+// "Nascere in Casa Maternità". Wording copied unchanged from the WordPress page (December 2026).
+// Each row is text beside a photo, or text across the full width; on phones they stack.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { img } from '../lib/images';
+---
+<Base path="/nascere-in-casa-maternita/">
+  <div class="wrap page-casa">
+    <h1 class="page-heading">NASCERE IN CASA MATERNITÀ</h1>
+
+    <div class="row">
+      <div class="col"><Image src={img('casa-cuore.webp')} alt="Una lanterna a forma di cuore in casa maternità" widths={[550, 1100]} sizes="(min-width: 768px) 550px, 100vw" loading="eager" /></div>
+      <div class="col text">
+        <p><strong>COS’E’ LA CASA MATERNITÀ</strong></p>
+        <p><em>La casa maternità è un luogo dove partorire in modo intimo e sicuro, dove ricevere assistenza e sostegno dal concepimento fino ai primi anni di vita del bambino. </em></p>
+        <p><em>È un luogo intimo ed accogliente che si propone come un nido d’amore per la famiglia che sta nascendo. </em></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col text">
+        <p><strong>CHI PUOI TROVARE IN CASA MATERNITÀ</strong></p>
+        <p><em>In Casa Maternità potrai trovare le ostetriche che accompagnano e assistono gravidanze, parti e puerperi promuovendo e mantenendo lo stato di salute delle mamme e dei bambini.</em></p>
+      </div>
+      <div class="col"><Image class="w300" src={img('casa-ostetriche.webp')} alt="Due ostetriche in casa maternità" widths={[300, 600]} sizes="300px" /></div>
+    </div>
+
+    <div class="row full text">
+      <p><strong>CHI PUÒ PARTORIRE IN CASA MATERNITÀ</strong></p>
+      <p><em>Ciascuna donna che lo desidera, in buona salute e senza limiti di età che è arrivata al termine della gravidanza e che inizi il suo travaglio spontaneamente con un bambino ben cresciuto dentro di lei, pronto ad uscire nella posizione migliore, contenta di affrontare questa avventura, che cerca un ambiente raccolto intimo, per essere liberamente sé stessa, dove il silenzio, l’acqua, la voce, le mani del suo compagno l’aiuteranno a dare alla luce il suo bambino, sostenuta e guidata dalle ostetriche che lei stessa ha scelto come presenza, che dà forza, energia e coraggio.</em></p>
+    </div>
+
+    <div class="row">
+      <div class="col"><Image src={img('casa-parto.webp')} alt="Una mamma in travaglio nella vasca, sostenuta dal compagno" widths={[535, 1070]} sizes="(min-width: 768px) 535px, 100vw" /></div>
+      <div class="col text">
+        <p><strong>IL PARTO IN CASA MATERNITÀ</strong></p>
+        <p>Il parto in casa maternità è naturale e spontaneo in presenza di una gravidanza fisiologica e quando travaglio e parto si presentano in modo fisiologico.</p>
+        <p>La conduzione del parto è conservativa, protettiva, rispettosa dei tempi e dei bisogni della donna e della coppia, senza interventi farmacologici, né strumentali, né manuali e crea le condizioni ideali per una nascita naturale e per un’esperienza ricca e soddisfacente per mamma, papà e bambino.</p>
+        <p>L’assistenza al parto in casa maternità si svolge all’interno di un percorso di continuità assistenziale attraverso la gravidanza, il parto, il puerperio e tutta l’esogestazione e prevede l’instaurarsi di una relazione di fiducia tra ostetrica e mamma. Nel parto in casa maternità i desideri e le esigenze delle mamme e dei papà vengono ascoltati in maniera prioritaria e vi è la massima espressione di libertà intimità e protagonismo.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col text">
+        <p><strong>DOPO IL PARTO</strong></p>
+        <p><em>Dopo la nascita le ostetriche si occuperanno di organizzare la prima visita pediatrica al neonato in casa maternità. Con il rientro a casa, la famiglia continuerà a ricevere un’assistenza personalizzata basata sulle specifiche necessità di mamma e bambino.</em></p>
+      </div>
+      <div class="col"><Image src={img('casa-dopo-parto.webp')} alt="Una mamma con il suo neonato" widths={[550, 1100]} sizes="(min-width: 768px) 550px, 100vw" /></div>
+    </div>
+
+    <h2 class="rooms-intro"><em>La casa maternità è dotata di tutti gli ambienti</em></h2>
+
+    <div class="row r-35">
+      <div class="col"><Image src={img('casa-ingresso.webp')} alt="L’ingresso della casa maternità" widths={[378, 756]} sizes="(min-width: 768px) 378px, 100vw" /></div>
+      <div class="col text">
+        <h3>L’INGRESSO</h3>
+        <p><em>Uno spazio dove si viene accolti dalle ostetriche, dove si può attendere, levarsi le scarpe ed entrare in casa.</em></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col text">
+        <h3>LA STANZA GIALLA</h3>
+        <p>È la stanza preposta agli incontri individuali con l’ostetrica durante la gravidanza e il dopo parto; mentre durante il travaglio diventa uno spazio in cui il papà può riposare.</p>
+      </div>
+      <div class="col"><Image src={img('casa-stanza-gialla.webp')} alt="La stanza gialla" widths={[523, 1046]} sizes="(min-width: 768px) 523px, 100vw" /></div>
+    </div>
+
+    <div class="row full text">
+      <h3>LA STANZA AZZURRA</h3>
+      <p>È arredata e attrezzata per offrire intimità e comfort, libertà di movimento e la possibilità di sperimentare diverse posizioni durante il travaglio e la fase espulsiva. La vasca permette alla futura mamma di affrontare il travaglio ed il parto cullata e sostenuta dall’acqua, il letto matrimoniale dà la possibilità di dormire insieme al papà e al proprio bambino subito dopo la nascita.</p>
+    </div>
+
+    <div class="row">
+      <div class="col"><Image src={img('casa-stanza-azzurra-1.webp')} alt="La stanza azzurra con il letto matrimoniale" widths={[550, 1100]} sizes="(min-width: 768px) 550px, 100vw" /></div>
+      <div class="col"><Image src={img('casa-stanza-azzurra-2.webp')} alt="Travaglio nella vasca, a lume di candela" widths={[550, 1100]} sizes="(min-width: 768px) 550px, 100vw" /></div>
+    </div>
+
+    <div class="row full text">
+      <h3>LA STANZA ROSA</h3>
+      <p>È una seconda stanza dove si nasce e si tengono incontri individuali e per piccoli corsi, come il massaggio neonatale o in gravidanza. </p>
+    </div>
+
+    <div class="row">
+      <div class="col"><Image src={img('casa-stanza-rosa.webp')} alt="La prima visita pediatrica al neonato in casa maternità" widths={[451, 902]} sizes="(min-width: 768px) 451px, 100vw" /></div>
+      <div class="col"><Image src={img('casa-stanza-rosa-2.webp')} alt="La stanza rosa" widths={[550, 1100]} sizes="(min-width: 768px) 550px, 100vw" /></div>
+    </div>
+
+    <div class="row r-25">
+      <div class="col"><Image src={img('casa-bagno.webp')} alt="Il bagno" widths={[274, 548]} sizes="(min-width: 768px) 274px, 100vw" /></div>
+      <div class="col text">
+        <h3>IL BAGNO</h3>
+        <p>I genitori hanno a disposizione un bagno a loro riservato, dove la mamma potrà anche avvalersi della vasca o della doccia per il travaglio.</p>
+      </div>
+    </div>
+  </div>
+</Base>

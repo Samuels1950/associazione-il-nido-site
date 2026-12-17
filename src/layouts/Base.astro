@@ -1,0 +1,63 @@
+---
+// The frame of every page: <head> tags (SEO, social previews, structured data), header, menu and footer.
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import pages from '../data/pages.json';
+import { structuredData } from '../lib/structured-data';
+import { TEST_SITE, SITE_NAME } from '../data/site';
+
+interface Props {
+  path: string;          // the page's address, e.g. "/il-nostro-logo/"
+  preload?: string;      // the first large photo, fetched early
+  title?: string;        // only for pages not listed in pages.json (the 404 page)
+  bodyClass?: string;    // "boxed" = grey background with a white content box, as on the WordPress site
+}
+const { path, preload, bodyClass } = Astro.props;
+const page = (pages as Record<string, any>)[path];
+const title = Astro.props.title ?? page.title;
+const description = page?.description;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const ld = page ? structuredData(path, page, Astro.site!) : undefined;
+---
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{TEST_SITE && <meta name="robots" content="noindex, nofollow">}
+<title>{title}</title>
+{description && <meta name="description" content={description}>}
+{page && (
+  <>
+    <link rel="canonical" href={abs(path)}>
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:type" content={path === '/' ? 'website' : 'article'}>
+    <meta property="og:site_name" content={SITE_NAME}>
+    <meta property="og:title" content={title}>
+    {description && <meta property="og:description" content={description}>}
+    <meta property="og:url" content={abs(path)}>
+    <meta property="og:image" content={abs(page.ogImage)}>
+    <meta property="article:publisher" content="https://www.facebook.com/associazioneilnido/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ilnidoroma">
+  </>
+)}
+<link rel="icon" href="/assets/img/site-icon-32.png" sizes="32x32">
+<link rel="icon" href="/assets/img/site-icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/img/site-icon-180.png">
+<link rel="preload" href="/assets/fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+{preload && <link rel="preload" href={preload} as="image" fetchpriority="high">}
+{ld && <script is:inline type="application/ld+json" set:html={ld} />}
+</head>
+<body class={bodyClass}>
+<a class="skip-link" href="#content">Vai al contenuto</a>
+{TEST_SITE && <div class="test-bar">Versione di prova del sito statico — non indicizzata</div>}
+<Header path={path} />
+<main id="content">
+<slot />
+</main>
+<Footer />
+<script>import '../scripts/site.js';</script>
+</body>
+</html>
