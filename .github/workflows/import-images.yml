@@ -1,0 +1,42 @@
+# One-time job: downloads the photos listed in scripts/images.txt from the WordPress site
+# and saves them on the "import" branch, so they can be added to the static site.
+# Runs when scripts/images.txt changes, or by hand from the Actions tab.
+name: Import photos from WordPress
+
+on:
+  push:
+    branches: [main]
+    paths: [scripts/images.txt]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download photos
+        run: |
+          mkdir -p out
+          : > out/report.txt
+          grep -v '^#' scripts/images.txt | grep -v '^\s*$' | while read -r name urls; do
+            ok=""
+            for u in $urls; do
+              if curl -fsSL -A "Mozilla/5.0 (static-site import)" -o "out/$name" "$u"; then
+                echo "OK   $name  <-  $u  ($(stat -c%s "out/$name") bytes)" >> out/report.txt; ok=1; break
+              fi
+            done
+            [ -n "$ok" ] || echo "FAIL $name" >> out/report.txt
+          done
+          cat out/report.txt
+      - name: Save on the import branch
+        run: |
+          cd out
+          git init -q -b import
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Photos imported from associazioneilnido.it"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" import
