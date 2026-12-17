@@ -2,6 +2,9 @@ Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+# Serve text files (llms.txt, robots.txt) as UTF-8 so accented letters show correctly.
+AddCharset utf-8 .txt .xml
+
 # ---------------------------------------------------------------------------
 # Addresses (added for go-live, December 2026)
 # ---------------------------------------------------------------------------
