@@ -1,76 +1,127 @@
 ---
-// Homepage: banner photo, weekly timetable, flyers, map and contact details.
-// Wording copied unchanged from the WordPress homepage (December 2026).
+// Homepage, design C "Blu Testaccio": blue hero, weekly timetable, flyers, the casa maternità, contacts.
+// Timetable and casa maternità wording as on the WordPress homepage (December 2026).
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { img } from '../lib/images';
 import { CONTACT } from '../data/site';
 
 const hero = img('home-hero.webp');
-const heroPre = await getImage({ src: hero, width: 1140, format: 'webp' });
+const heroPre = await getImage({ src: hero, width: 900, format: 'webp' });
 
-// The flyers under the timetable, in the order they appear (three per row).
-// The "Yoga mamme e bimbi" flyer appears twice on the WordPress page too.
+// La settimana al Nido: one entry per day, in order.
+const week = [
+  { day: 'Lunedì', items: [
+    ['16.00 – 16.45', 'Musicalità 0–12 mesi'],
+    ['16.45 – 17.30', 'Musicalità 12–24 mesi'],
+    ['17.30 – 18.15', 'Musicalità 24–36 mesi'],
+  ] },
+  { day: 'Martedì', items: [
+    ['9.30 – 11.00', 'Yoga gravidanza'],
+    ['11.00 – 12.30', 'Yoga mamme e bimbi'],
+  ] },
+  { day: 'Mercoledì', items: [
+    ['11.00 – 13.00', 'Spazio Mamma'],
+    ['18.00 – 20.30', 'Corso preparto Carpe Diem'],
+  ] },
+  { day: 'Venerdì', items: [
+    ['11.00 – 13.00', 'English Mother Baby Circle'],
+  ] },
+];
+
+// Flyers, each once (the WordPress page showed "Yoga mamme e bimbi" twice).
 const flyers = [
-  ['gallery-01.webp', 'Volantino: Carpe Diem, il corso preparto del Nido'],
-  ['gallery-02.webp', 'Volantino: Birthing As A Couple, prenatal classes at Nido'],
-  ['gallery-03.webp', 'Volantino: Yoga Prenatale Estate'],
-  ['gallery-yoga-ormonale.webp', 'Volantino: Yoga ormonale'],
-  ['gallery-yoga-mart.webp', 'Volantino: Yoga in gravidanza'],
-  ['gallery-yoga-dopo-parto.webp', 'Volantino: Yoga mamme e bimbi'],
-  ['gallery-yoga-dopo-parto.webp', 'Volantino: Yoga mamme e bimbi'],
-  ['gallery-spazio-mamma.webp', 'Volantino: Spazio Mamma'],
-  ['gallery-musica.webp', 'Volantino: Musicalità'],
+  ['gallery-01.webp', 'Locandina: Carpe Diem, il corso preparto del Nido'],
+  ['gallery-02.webp', 'Locandina: Birthing As A Couple, prenatal classes at Nido'],
+  ['gallery-03.webp', 'Locandina: Yoga Prenatale Estate'],
+  ['gallery-yoga-ormonale.webp', 'Locandina: Yoga ormonale'],
+  ['gallery-yoga-mart.webp', 'Locandina: Yoga in gravidanza'],
+  ['gallery-yoga-dopo-parto.webp', 'Locandina: Yoga mamme e bimbi'],
+  ['gallery-spazio-mamma.webp', 'Locandina: Spazio Mamma'],
+  ['gallery-musica.webp', 'Locandina: Musicalità'],
+];
+
+const rooms = [
+  ['casa-ingresso.webp', 'L’ingresso'],
+  ['casa-stanza-azzurra-1.webp', 'La stanza azzurra'],
+  ['casa-stanza-rosa-2.webp', 'La stanza rosa'],
+  ['casa-cuore.webp', 'Un nido d’amore'],
 ];
 ---
-<Base path="/" bodyClass="boxed home" preload={heroPre.src}>
-  <div class="wrap page-home">
-    <Image class="hero" src={hero} alt="Insegna dell'Associazione il Nido" widths={[600, 900, 1140, 1600]} sizes="(min-width: 1200px) 1102px, 100vw" loading="eager" fetchpriority="high" />
-
-    <h1 class="welcome">BENVENUTI NELL' ABBRACCIO CHE ACCOGLIE</h1>
-
-    <section class="schedule" aria-labelledby="settimana">
-      <h2 id="settimana">LA SETTIMANA AL NIDO:</h2>
-      <p class="day">LUNEDI’</p>
-      <ul>
-        <li><strong>MUSICALITÀ 0-12 mesi </strong>h 16.00 – 16.45</li>
-        <li><strong>MUSICALITÀ 12-24 mesi </strong>h 16.45 – 17.30</li>
-        <li><strong>MUSICALITÀ 24-36 mesi </strong>h 17.30 – 18.15</li>
-      </ul>
-      <p class="day">MARTEDì</p>
-      <ul>
-        <li><strong>YOGA GRAVIDANZA </strong>h 9.30 – 11.00</li>
-        <li><strong>YOGA MAMME E BIMBI </strong>h 11.00 – 12.30</li>
-      </ul>
-      <p class="day">MERCOLEDI’</p>
-      <ul>
-        <li><strong>SPAZIO MAMMA </strong>h 11.00 – 13.00</li>
-        <li><strong>CORSO PREPARTO CARPE DIEM</strong> h 18:00 – 20:30</li>
-      </ul>
-      <p class="day">VENERDI’</p>
-      <ul>
-        <li><strong>ENGLISH MOTHER BABY CIRCLE </strong>h 11:00 – 13:00</li>
-      </ul>
-    </section>
-
-    <div class="flyers">
-      {flyers.map(([file, alt]) => (
-        <Image src={img(file)} alt={alt} widths={[367, 734]} sizes="(min-width: 768px) 367px, 100vw" />
-      ))}
+<Base path="/" preload={heroPre.src}>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Associazione a Testaccio, dal 1997</p>
+        <h1>Benvenuti nell’abbraccio che accoglie</h1>
+        <p class="lead">Corsi di preparazione alla nascita, yoga, musicalità e incontri per mamme e bambini.</p>
+        <div class="buttons">
+          <a class="btn btn-yellow" href="#settimana">La settimana al Nido →</a>
+          <a class="btn btn-outline" href="#contatti">Contattaci</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <Image src={hero} alt="L’insegna del Nido in via Marmorata" widths={[600, 900, 1100]} sizes="(min-width: 768px) 50vw, 100vw" loading="eager" fetchpriority="high" />
+      </div>
     </div>
+  </section>
 
-    <iframe class="map" title="Mappa: Via Marmorata 169, Roma" src={CONTACT.mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <section class="week" id="settimana" aria-labelledby="settimana-title">
+    <div class="wrap">
+      <h2 id="settimana-title">La settimana al Nido</h2>
+      <p class="note">Informazioni e prenotazioni su WhatsApp <a href={CONTACT.whatsappHref}><strong>{CONTACT.whatsapp}</strong></a></p>
+      <div class="week-grid">
+        {week.map((d) => (
+          <div class="day">
+            <h3>{d.day}</h3>
+            <ul>
+              {d.items.map(([time, name]) => <li><span class="time">{time}</span>{name}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-    <section class="contact" aria-labelledby="contattaci">
-      <h2 id="contattaci">CONTATTACI</h2>
-      <p>{CONTACT.street}</p>
-      <p>{CONTACT.city}</p>
-      <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
-      <p><a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a></p>
-      <p><a href={CONTACT.whatsappHref}>{CONTACT.whatsapp} (WhatsApp)</a></p>
-      <a class="facebook" href={CONTACT.facebook} aria-label="Facebook">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>
-      </a>
-    </section>
-  </div>
+  <section class="flyers-section" aria-labelledby="corsi-title">
+    <div class="wrap">
+      <h2 id="corsi-title">I nostri corsi</h2>
+      <div class="flyers">
+        {flyers.map(([file, alt]) => (
+          <Image src={img(file)} alt={alt} widths={[270, 540]} sizes="(min-width: 1140px) 260px, (min-width: 768px) 25vw, (min-width: 481px) 50vw, 100vw" />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="casa" aria-labelledby="casa-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="casa-title">Nascere in casa maternità</h2>
+        <a class="more" href="/nascere-in-casa-maternita/">Scopri gli ambienti →</a>
+      </div>
+      <ul class="rooms">
+        {rooms.map(([file, label]) => (
+          <li>
+            <Image src={img(file)} alt="" widths={[270, 540]} sizes="(min-width: 1140px) 260px, (min-width: 768px) 25vw, (min-width: 481px) 50vw, 100vw" />
+            <span>{label}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="quote">La casa maternità è un luogo dove partorire in modo intimo e sicuro, dove ricevere assistenza e sostegno dal concepimento fino ai primi anni di vita del bambino.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contatti" aria-labelledby="contatti-title">
+    <div class="wrap contact-inner">
+      <div class="contact-text">
+        <h2 id="contatti-title">Contattaci</h2>
+        <p>{CONTACT.street}, 00153 Roma</p>
+        <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+        <p>Tel. <a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a> · WhatsApp <a href={CONTACT.whatsappHref}>{CONTACT.whatsapp}</a></p>
+        <p><a href={CONTACT.facebook}>Facebook</a></p>
+      </div>
+      <iframe class="map" title="Mappa: Via Marmorata 169, Roma" src={CONTACT.mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
 </Base>

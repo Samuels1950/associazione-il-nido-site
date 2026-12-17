@@ -11,9 +11,8 @@ interface Props {
   path: string;          // the page's address, e.g. "/il-nostro-logo/"
   preload?: string;      // the first large photo, fetched early
   title?: string;        // only for pages not listed in pages.json (the 404 page)
-  bodyClass?: string;    // "boxed" = grey background with a white content box, as on the WordPress site
 }
-const { path, preload, bodyClass } = Astro.props;
+const { path, preload } = Astro.props;
 const page = (pages as Record<string, any>)[path];
 const title = Astro.props.title ?? page.title;
 const description = page?.description;
@@ -46,11 +45,13 @@ const ld = page ? structuredData(path, page, Astro.site!) : undefined;
 <link rel="icon" href="/assets/img/site-icon-32.png" sizes="32x32">
 <link rel="icon" href="/assets/img/site-icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/site-icon-180.png">
-<link rel="preload" href="/assets/fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/lora-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/open-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#163B52">
 {preload && <link rel="preload" href={preload} as="image" fetchpriority="high">}
 {ld && <script is:inline type="application/ld+json" set:html={ld} />}
 </head>
-<body class={bodyClass}>
+<body>
 <a class="skip-link" href="#content">Vai al contenuto</a>
 {TEST_SITE && <div class="test-bar">Versione di prova del sito statico — non indicizzata</div>}
 <Header path={path} />

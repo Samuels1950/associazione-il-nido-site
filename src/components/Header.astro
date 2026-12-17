@@ -1,16 +1,30 @@
 ---
-// Site name on the left, menu on the right; on phones the menu opens from the ☰ button.
-import { MENU, SITE_NAME } from '../data/site';
+// "Siti gemelli" bar, then the navy header: logo and name on the left, menu on the right.
+// On phones the menu opens from the ☰ button. Same navy as the Rome Birth Center site.
+import { MENU, SISTER } from '../data/site';
 const { path } = Astro.props as { path: string };
 ---
+<div class="sister-bar">
+  <div class="wrap">
+    <span>Siti gemelli:</span>
+    <a href="/" aria-current="true">Il Nido</a>
+    <a href={SISTER.href}>{SISTER.name} <span aria-hidden="true">↗</span></a>
+  </div>
+</div>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="site-title" href="/">{SITE_NAME}</a>
+    <a class="brand" href="/">
+      <img src="/assets/img/nido-mark-white.png" alt="" width="50" height="45">
+      <span>
+        <span class="brand-name">Associazione il Nido</span>
+        <span class="brand-tag">Casa Maternità Testaccio, Roma</span>
+      </span>
+    </a>
     <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false">
       <span class="sr-only">Menu principale</span>
-      <svg aria-hidden="true" viewBox="0 0 20 16" width="20" height="16"><path d="M0 1h20M0 8h20M0 15h20" stroke="currentColor" stroke-width="2"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 20 16" width="22" height="18"><path d="M0 1h20M0 8h20M0 15h20" stroke="currentColor" stroke-width="2"/></svg>
     </button>
-    <nav id="site-menu" class="site-menu" aria-label="Navigazione sito">
+    <nav id="site-menu" class="site-menu" aria-label="Menu principale">
       <ul>
         {MENU.map((m) => (
           <li><a href={m.href} aria-current={m.href === path ? 'page' : undefined}>{m.label}</a></li>

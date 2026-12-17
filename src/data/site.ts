@@ -20,6 +20,15 @@ export const CONTACT = {
 // Menu, in order. The current page is highlighted automatically.
 export const MENU = [
   { label: 'Home', href: '/' },
-  { label: 'IL NOSTRO LOGO', href: '/il-nostro-logo/' },
-  { label: 'NASCERE IN CASA MATERNITÀ', href: '/nascere-in-casa-maternita/' },
+  { label: 'La settimana', href: '/#settimana' },
+  { label: 'Nascere in casa maternità', href: '/nascere-in-casa-maternita/' },
+  { label: 'Il nostro logo', href: '/il-nostro-logo/' },
+  { label: 'Contatti', href: '/#contatti' },
 ];
+
+// The sister site, linked from the bar at the top and from the footer.
+export const SISTER = {
+  name: 'The Rome Birth Center',
+  tagline: 'Casa Maternità a Testaccio',
+  href: 'https://romebirthcenter.com/',
+};

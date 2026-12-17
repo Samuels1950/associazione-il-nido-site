@@ -1,0 +1,10 @@
+---
+// Blue title band at the top of the inner pages.
+const { title } = Astro.props as { title: string };
+---
+<div class="page-band">
+  <div class="wrap">
+    <p class="eyebrow">Associazione il Nido</p>
+    <h1>{title}</h1>
+  </div>
+</div>

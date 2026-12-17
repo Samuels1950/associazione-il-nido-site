@@ -1,12 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageBand from '../components/PageBand.astro';
 ---
-<Base path="/404/" title="Pagina non trovata - Associazione Il Nido e Casa Maternità Testaccio" bodyClass="boxed">
-  <div class="wrap">
-    <article class="box page-404">
-      <h1>Pagina non trovata</h1>
-      <p>La pagina che cerchi non esiste o è stata spostata.</p>
-      <p><a href="/">Torna alla pagina iniziale</a></p>
-    </article>
+<Base path="/404/" title="Pagina non trovata - Associazione Il Nido e Casa Maternità Testaccio">
+  <PageBand title="Pagina non trovata" />
+  <div class="wrap inner page-404">
+    <p>La pagina che cerchi non esiste o è stata spostata.</p>
+    <p><a class="btn btn-yellow" href="/">Torna alla pagina iniziale</a></p>
   </div>
 </Base>

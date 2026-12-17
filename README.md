@@ -3,7 +3,8 @@
 Source of the Associazione Il Nido e Casa Maternità Testaccio site (associazioneilnido.it), built with [Astro](https://astro.build).
 Astro turns these files into plain static HTML pages: no WordPress, no database, no plugins to update.
 
-This is a faithful copy of the WordPress site as it was on 17 December 2026: the same three pages, wording, photos and addresses.
+It started as a faithful copy of the WordPress site (17 December 2026: same three pages, wording, photos and addresses) and now uses
+design C, “Blu Testaccio”: the navy frame of its sister site, the Rome Birth Center, around a bright blue Il Nido, with the same fonts (Lora, Open Sans) and colours.
 
 Test address: https://static.associazioneilnido.it (hidden from search engines).
 
@@ -11,12 +12,13 @@ Test address: https://static.associazioneilnido.it (hidden from search engines).
 
 | To change… | Edit |
 |---|---|
-| Address, email, phone, WhatsApp, Facebook, map, menu | `src/data/site.ts` |
+| Address, email, phone, WhatsApp, Facebook, map, menu, link to the sister site | `src/data/site.ts` |
 | A page's title, description and social-preview photo | `src/data/pages.json` |
-| Homepage: timetable ("La settimana al Nido"), flyers, contact block | `src/pages/index.astro` |
+| Homepage: hero, timetable ("La settimana al Nido"), flyers, casa maternità photos, contact block | `src/pages/index.astro` |
 | "Il nostro logo" page | `src/pages/il-nostro-logo.astro` |
 | "Nascere in Casa Maternità" page | `src/pages/nascere-in-casa-maternita.astro` |
-| Header and phone menu / footer | `src/components/Header.astro` / `src/components/Footer.astro` |
+| “Siti gemelli” bar, header and phone menu / footer | `src/components/Header.astro` / `src/components/Footer.astro` |
+| Blue title band of the inner pages | `src/components/PageBand.astro` |
 | Head tags (SEO, social previews, structured data) and page frame | `src/layouts/Base.astro` |
 | Structured data (schema.org) for search engines | `src/lib/structured-data.ts` |
 | Styles (fonts, colours, layout) | `src/styles/site.css` |
@@ -31,8 +33,8 @@ Test address: https://static.associazioneilnido.it (hidden from search engines).
 
 ### Fonts
 
-Roboto and Margarine (both SIL Open Font License) are served from `public/assets/fonts/`, not from Google Fonts,
-so visitors' browsers make no request to Google for them.
+Lora and Open Sans (SIL Open Font License), the same files as the Rome Birth Center site, are served from `public/assets/fonts/`,
+not from Google Fonts, so visitors' browsers make no request to Google for them.
 
 ## Building
 
