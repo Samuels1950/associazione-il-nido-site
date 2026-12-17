@@ -1,7 +1,3 @@
-# Test site: keep all search engines out.
-# At go-live replace with:
-#   User-agent: *
-#   Allow: /
-#   Sitemap: https://associazioneilnido.it/sitemap.xml
 User-agent: *
-Disallow: /
+Allow: /
+Sitemap: https://associazioneilnido.it/sitemap.xml

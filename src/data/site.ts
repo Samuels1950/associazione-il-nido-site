@@ -1,7 +1,7 @@
 // Site-wide settings: name, contact details, menu and the test-site switch.
 
-// Set to false at go-live: removes the test-version bar and the "noindex" tag.
-export const TEST_SITE = true;
+// true shows the test-version bar and adds a "noindex" tag (used on the test site before go-live).
+export const TEST_SITE = false;
 
 export const SITE_NAME = 'Associazione Il Nido e Casa Maternità Testaccio';
 
