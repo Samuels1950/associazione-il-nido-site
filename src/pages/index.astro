@@ -5,7 +5,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { img } from '../lib/images';
 import { CONTACT } from '../data/site';
-import { WEEK as week, UPDATED } from '../data/week';
+import { WEEK as week, COURSES, UPDATED } from '../data/week';
 
 const hero = img('home-hero.webp');
 const heroPre = await getImage({ src: hero, width: 900, format: 'webp' });
@@ -16,7 +16,6 @@ const heroPre = await getImage({ src: hero, width: 900, format: 'webp' });
 const flyers = [
   ['gallery-01.webp', 'Locandina: Carpe Diem, il corso preparto del Nido'],
   ['gallery-02.webp', 'Locandina: Birthing As A Couple, prenatal classes at Nido'],
-  ['gallery-03.webp', 'Locandina: Yoga Prenatale Estate'],
   ['gallery-yoga-ormonale.webp', 'Locandina: Yoga ormonale'],
   ['gallery-yoga-mart.webp', 'Locandina: Yoga in gravidanza'],
   ['gallery-yoga-dopo-parto.webp', 'Locandina: Yoga mamme e bimbi'],
@@ -69,6 +68,19 @@ const rooms = [
   <section class="flyers-section" aria-labelledby="corsi-title">
     <div class="wrap">
       <h2 id="corsi-title">I nostri corsi</h2>
+      <div class="courses">
+        {COURSES.map((c) => (
+          <article class="course" lang={c.lang === 'en' ? 'en' : undefined}>
+            <h3 lang={c.lang === 'en' ? 'en' : 'it'}>{c.name}</h3>
+            <p class="when">{c.sessions.length > 1 ? `${c.sessions[0].day}, ${c.sessions[0].time.split(' – ')[0]} – ${c.sessions[c.sessions.length - 1].time.split(' – ')[1]}, in tre gruppi per età` : `${c.sessions[0].day}, ${c.sessions[0].time}`}</p>
+            <p lang="it">{c.text}</p>
+            {c.textEn && <p class="en" lang="en">{c.textEn}</p>}
+            {c.note && <p class="note-small" lang="it">{c.note}</p>}
+          </article>
+        ))}
+      </div>
+      <p class="book">Informazioni e prenotazioni: WhatsApp <a href={CONTACT.whatsappHref}>{CONTACT.whatsapp}</a> · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+      <h3 class="flyers-title">Le locandine</h3>
       <div class="flyers">
         {flyers.map(([file, alt]) => (
           <Image src={img(file)} alt={alt} widths={[270, 540]} sizes="(min-width: 1140px) 260px, (min-width: 768px) 25vw, (min-width: 481px) 50vw, 100vw" />

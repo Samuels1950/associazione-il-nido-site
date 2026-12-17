@@ -2,6 +2,12 @@
 // (Rank Math settings, November 2026); described as a non-profit association since 17 December 2026. The blog-style "Article" and "author" entries and the
 // site-search action were left out: the static site has no posts, authors or search.
 import { SITE_NAME, CONTACT } from '../data/site';
+import { COURSES } from '../data/week';
+
+const DAY_URL: Record<string, string> = {
+  Lunedì: 'https://schema.org/Monday', Martedì: 'https://schema.org/Tuesday', Mercoledì: 'https://schema.org/Wednesday',
+  Giovedì: 'https://schema.org/Thursday', Venerdì: 'https://schema.org/Friday',
+};
 
 export function structuredData(path: string, page: { title: string; name: string; ogImage: string }, site: URL): string {
   const abs = (p: string) => new URL(p, site).href;
@@ -19,14 +25,35 @@ export function structuredData(path: string, page: { title: string; name: string
     {
       // An association (non-profit) that runs courses; the birth services belong to the sister site.
       '@type': ['Organization', 'NGO'],
-      description: 'Associazione senza scopo di lucro a Testaccio, Roma: corsi di preparazione alla nascita, yoga in gravidanza e dopo il parto, musicalità per bambini da 0 a 36 mesi, Spazio Mamma e English Mother Baby Circle.',
+      description: 'Associazione senza scopo di lucro a Testaccio, Roma: corsi di preparazione alla nascita (anche in inglese), yoga in gravidanza, yoga mamme e bimbi, yoga ormonale, musicalità per bambini da 0 a 36 mesi, Spazio Mamma e English Mother Baby Circle.',
       foundingDate: '1997',
       areaServed: { '@type': 'City', name: 'Roma' },
       knowsAbout: ['Corsi preparto', 'Yoga in gravidanza', 'Yoga mamme e bimbi', 'Musicalità 0–36 mesi', 'Casa maternità'],
+      // The courses, from src/data/week.ts.
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Corsi e incontri',
+        itemListElement: COURSES.map((c) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Course',
+            name: c.name,
+            description: c.textEn ? `${c.text} ${c.textEn}` : c.text,
+            inLanguage: c.lang === 'en' ? 'en' : 'it',
+            provider: { '@id': `${root}#organization` },
+            hasCourseInstance: {
+              '@type': 'CourseInstance',
+              courseMode: 'onsite',
+              location: { '@id': `${root}#place` },
+              courseSchedule: { '@type': 'Schedule', repeatFrequency: 'P1W', byDay: c.sessions.map((s) => DAY_URL[s.day]) },
+            },
+          },
+        })),
+      },
       '@id': `${root}#organization`,
       name: SITE_NAME,
       url: root,
-      sameAs: ['https://www.facebook.com/associazioneilnido/', 'https://twitter.com/ilnidoroma'],
+      sameAs: ['https://www.facebook.com/associazioneilnido/'],
       email: CONTACT.email,
       telephone: CONTACT.phone,
       address,

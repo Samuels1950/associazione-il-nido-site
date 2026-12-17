@@ -81,12 +81,23 @@ h2 { font-size: clamp(1.75rem, 3vw, 2.125rem); }
 /* Homepage: week */
 .week { background: var(--ice); padding: 72px 0; }
 .week .note { color: #4d5d66; margin: 0 0 32px; }
-.week-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; background: #c9e1ec; border-radius: 14px; overflow: hidden; }
+.week-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; background: #c9e1ec; border-radius: 14px; overflow: hidden; }
 .day { background: #fff; }
 .day h3 { background: var(--navy); color: #fff; font-family: var(--sans); font-size: 16px; font-weight: 700; padding: 14px 20px; margin: 0; }
 .day ul { list-style: none; margin: 0; padding: 18px 20px 6px; }
 .day li { margin: 0 0 14px; }
 .day .time { display: block; font-size: 13px; font-weight: 700; color: var(--blue); }
+
+/* Homepage: courses */
+.courses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 8px 0 20px; }
+.course { border: 1px solid #d6e7ef; border-radius: 12px; padding: 20px 22px; }
+.course h3 { font-size: 20px; margin: 0 0 4px; }
+.course .when { font-weight: 700; font-size: 14px; color: var(--blue); margin: 0 0 8px; }
+.course p { margin: 0 0 6px; }
+.course .en { font-style: italic; color: #4d5d66; }
+.course .note-small { font-size: 14px; color: #4d5d66; }
+.book { margin: 0 0 48px; }
+.flyers-title { font-size: 22px; margin: 0 0 16px; }
 
 /* Homepage: flyers */
 .flyers-section { padding: 72px 0 24px; }
@@ -154,6 +165,7 @@ h2 { font-size: clamp(1.75rem, 3vw, 2.125rem); }
   .site-menu a { display: block; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); }
   .site-menu a[aria-current="page"] { border-bottom-color: rgba(255, 255, 255, .1); color: var(--sky); }
   .week-grid, .rooms, .flyers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .courses { grid-template-columns: 1fr; }
 }
 @media (max-width: 767px) {
   .hero-text { padding: 48px 0 40px; }
