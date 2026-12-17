@@ -23,6 +23,7 @@ Test address: https://static.associazioneilnido.it (hidden from search engines).
 | Structured data (schema.org) for search engines | `src/lib/structured-data.ts` |
 | Styles (fonts, colours, layout) | `src/styles/site.css` |
 | Server settings (caching, security headers), robots.txt | `public/.htaccess`, `public/_astro/.htaccess`, `public/robots.txt` |
+| Summary for AI assistants (copied from the WordPress site; update it when the timetable changes) | `public/llms.txt` |
 
 ### Photos
 
