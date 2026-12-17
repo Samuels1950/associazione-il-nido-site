@@ -53,7 +53,7 @@ export function structuredData(path: string, page: { title: string; name: string
       '@id': `${root}#organization`,
       name: SITE_NAME,
       url: root,
-      sameAs: ['https://www.facebook.com/associazioneilnido/'],
+      sameAs: ['https://www.facebook.com/associazioneilnido/', CONTACT.instagram],
       email: CONTACT.email,
       telephone: CONTACT.phone,
       address,
@@ -66,7 +66,7 @@ export function structuredData(path: string, page: { title: string; name: string
         inLanguage: 'it-IT',
       },
       image: { '@id': `${root}#logo` },
-      openingHours: ['Mo,Tu,We,Th,Fr 09:00-20:00'],
+      openingHours: CONTACT.openingHours,
       location: { '@id': `${root}#place` },
     },
     {

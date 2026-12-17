@@ -22,6 +22,8 @@ Sito gemello per l'assistenza ostetrica e il parto / Sister site for midwifery c
 - Telefono / Phone: ${CONTACT.phone}
 - WhatsApp: ${CONTACT.whatsapp}
 - Facebook: ${CONTACT.facebook}
+- Instagram: ${CONTACT.instagram}
+- Orari / Opening hours: lunedì–sabato / Monday–Saturday 9:00–20:00
 
 ## Pagine / Pages
 

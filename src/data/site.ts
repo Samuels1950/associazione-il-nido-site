@@ -14,6 +14,9 @@ export const CONTACT = {
   whatsapp: '349 1922450',
   whatsappHref: 'https://wa.me/393491922450',
   facebook: 'https://www.facebook.com/associazioneilnido',
+  instagram: 'https://www.instagram.com/ilnidodiroma/',
+  // Opening hours, as on the Google Maps profile (Monday–Saturday 9.00–20.00).
+  openingHours: ['Mo,Tu,We,Th,Fr,Sa 09:00-20:00'],
   mapEmbed: 'https://maps.google.com/maps?q=Via%20Marmorata%20169&t=m&z=14&output=embed&iwloc=near',
 };
 
