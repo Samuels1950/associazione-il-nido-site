@@ -50,10 +50,17 @@ which Hostinger publishes automatically. The site is also rebuilt just after mid
 
 ## Going live (replacing the WordPress site)
 
-1. `astro.config.mjs`: set `site` to `https://associazioneilnido.it`.
-2. `src/data/site.ts`: set `TEST_SITE = false` (removes the test bar and the noindex tag).
-3. `public/robots.txt`: replace with the go-live version written in its comments.
-4. `public/.htaccess`: remove the `X-Robots-Tag` block.
-5. On Hostinger, back up the WordPress site, then point associazioneilnido.it at the `deploy` branch of this repository.
-   The parked domains associazioneilnido.com and associazioneilnido.eu follow automatically.
-6. Submit `https://associazioneilnido.it/sitemap.xml` in Google Search Console.
+The code changes are ready on the branch `go-live` (site address, test bar and noindex removed,
+robots.txt opened, redirects from the old WordPress addresses in `public/.htaccess`). On switch day:
+
+1. Back up the WordPress site in hPanel (Websites › associazioneilnido.it › Backups: files and database).
+2. Merge `go-live` into `main`. GitHub builds the live version to the `deploy` branch.
+   From that moment the test address static.associazioneilnido.it redirects to associazioneilnido.it.
+3. On Hostinger, move the WordPress files out of `domains/associazioneilnido.it/public_html/` into a dated folder
+   next to it (the database is left as it is), then connect associazioneilnido.it to the `deploy` branch
+   of this repository. The aliases associazioneilnido.com and associazioneilnido.eu follow automatically.
+4. Check every page, https, the redirects, photos and map; clear Hostinger's cache.
+5. Verify the site in Google Search Console and submit `https://associazioneilnido.it/sitemap.xml`.
+6. Remove the test website static.associazioneilnido.it in hPanel.
+
+To go back: move the WordPress files back into `public_html` (the database was never changed).
