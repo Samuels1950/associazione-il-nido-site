@@ -1,0 +1,72 @@
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Serve text files (llms.txt, robots.txt) as UTF-8 so accented letters show correctly.
+AddType "text/plain; charset=utf-8" .txt
+AddType "application/xml; charset=utf-8" .xml
+<IfModule mod_headers.c>
+  <FilesMatch "\.txt$">
+    Header set Content-Type "text/plain; charset=utf-8"
+  </FilesMatch>
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Addresses (added for go-live, December 2026)
+# ---------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# One address for the site: https://associazioneilnido.it, without www.
+# The aliases associazioneilnido.com and associazioneilnido.eu are sent there too.
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^associazioneilnido\.it$ [NC]
+RewriteRule ^(.*)$ https://associazioneilnido.it/$1 [R=301,L]
+
+# Old WordPress addresses, so bookmarks and search results still land on the right page.
+# Links that still began with /wordpress/ (already redirected on the WordPress site).
+RewriteRule ^wordpress/(.*)$ https://associazioneilnido.it/$1 [R=301,L]
+# WordPress sitemaps (Rank Math) -> the new sitemap.
+RewriteRule ^(sitemap_index|page-sitemap|local-sitemap)\.xml$ https://associazioneilnido.it/sitemap.xml [R=301,L]
+# WordPress short links to the three pages (?page_id=…) and site search (?s=…).
+RewriteCond %{QUERY_STRING} (^|&)page_id=1119(&|$)
+RewriteRule ^$ https://associazioneilnido.it/il-nostro-logo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)page_id=1464(&|$)
+RewriteRule ^$ https://associazioneilnido.it/nascere-in-casa-maternita/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)(page_id|p|s)=
+RewriteRule ^$ https://associazioneilnido.it/ [R=301,L,QSD]
+# Feeds, author pages and old uploads -> home page.
+RewriteRule ^(feed|comments/feed|author|wp-content)(/.*)?$ https://associazioneilnido.it/ [R=301,L]
+# WordPress admin and login addresses no longer exist (mostly visited by bots): "gone".
+RewriteRule ^(wp-admin|wp-login\.php|wp-json|xmlrpc\.php|wp-cron\.php)(/.*)?$ - [G,L]
+</IfModule>
+
+# Security settings sent with every response.
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# How long browsers keep each kind of file.
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/svg+xml "access plus 30 days"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 1 day"
+ExpiresByType application/javascript "access plus 1 day"
+ExpiresByType text/javascript "access plus 1 day"
+</IfModule>
+<IfModule mod_headers.c>
+# Pages: browsers may keep a copy but must check for a newer version each time,
+# so an update is seen at once (an unchanged page is not downloaded again).
+<FilesMatch "\.(html|xml)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+# Files in /_astro/ are kept for a year: see public/_astro/.htaccess.
+</IfModule>
