@@ -53,7 +53,7 @@ export const COURSES: Course[] = [
     name: 'Spazio Mamma',
     sessions: [{ day: 'Mercoledì', time: '11.00 – 13.00' }],
     text: 'Accoglienza e continuità durante il percorso della maternità: uno spazio di scambio e sostegno, di allattamento e di informazione, gratuito per le socie del Nido e i loro bimbi.',
-    note: 'Prenotazione necessaria.',
+    note: 'Non serve prenotare.',
   },
   {
     name: 'Corso preparto Carpe Diem',
