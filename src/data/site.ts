@@ -5,6 +5,12 @@ export const TEST_SITE = false;
 
 export const SITE_NAME = 'Associazione Il Nido e Casa Maternità Testaccio';
 
+// The association as registered (from its membership form). Shown on the privacy page.
+export const LEGAL = {
+  name: 'Il Nido – Associazione Mamme-Bimbi e Scuola di Genitori',
+  taxCode: '97143430581',
+};
+
 export const CONTACT = {
   street: 'Via Marmorata 169',
   city: '00153 Rome (RM)',
@@ -27,6 +33,14 @@ export const MENU = [
   { label: 'Nascere in casa maternità', href: '/nascere-in-casa-maternita/' },
   { label: 'Il nostro logo', href: '/il-nostro-logo/' },
   { label: 'Contatti', href: '/#contatti' },
+];
+
+// Links in the footer. The addresses are in English because automatic checks look for "about" and "contact";
+// /chi-siamo/ and /contatti/ lead there too (public/.htaccess).
+export const FOOTER_LINKS = [
+  { label: 'Chi siamo', href: '/about/' },
+  { label: 'Contatti', href: '/contact/' },
+  { label: 'Privacy e note legali', href: '/privacy/' },
 ];
 
 // The sister site, linked from the bar at the top and from the footer.

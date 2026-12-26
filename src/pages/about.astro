@@ -1,0 +1,28 @@
+---
+// "Chi siamo". The aims come from article 2 of the statute, as printed on the membership form.
+import Base from '../layouts/Base.astro';
+import PageBand from '../components/PageBand.astro';
+import { SISTER } from '../data/site';
+---
+<Base path="/about/">
+  <PageBand title="Chi siamo" />
+  <div class="wrap inner">
+    <div class="prose">
+      <p>L’Associazione Il Nido è un’associazione senza scopo di lucro. Dal 1997, nel quartiere Testaccio a Roma, accompagna le famiglie nella gravidanza, nella nascita e nei primi anni di vita del bambino.</p>
+      <h2>I nostri scopi</h2>
+      <p>Come previsto dal nostro Statuto, l’associazione si propone tra l’altro di:</p>
+      <ul>
+        <li>promuovere e organizzare incontri e momenti educativi per i bimbi</li>
+        <li>rendere i genitori più autonomi</li>
+        <li>contribuire alla diffusione di una cultura per la maternità consapevole</li>
+        <li>diffondere informazioni corrette sull’evoluzione della gravidanza, del parto e del puerperio</li>
+        <li>favorire il confronto fra madri e coppie sull’allattamento, lo svezzamento e la crescita del bambino</li>
+      </ul>
+      <h2>Che cosa facciamo</h2>
+      <p>Organizziamo corsi preparto, in italiano e in inglese, yoga in gravidanza, yoga mamme e bimbi, yoga ormonale, musicalità per bambini da 0 a 36 mesi, Spazio Mamma e l’English Mother Baby Circle. Giorni e orari sono nella <a href="/#settimana">settimana al Nido</a>.</p>
+      <h2>La casa maternità</h2>
+      <p>Leggi come si nasce in <a href="/nascere-in-casa-maternita/">casa maternità</a>. Per l’assistenza ostetrica e il parto c’è il nostro sito gemello, <a href={SISTER.href}>{SISTER.name}</a>.</p>
+      <p>Vuoi conoscerci? <a href="/contact/">Contattaci</a>.</p>
+    </div>
+  </div>
+</Base>

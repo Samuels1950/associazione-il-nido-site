@@ -1,11 +1,14 @@
 ---
 // The year is the year the site was built; GitHub rebuilds the site on 1 January so it moves on by itself.
-import { SITE_NAME, SISTER } from '../data/site';
+import { SITE_NAME, SISTER, FOOTER_LINKS } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <span>© {year} {SITE_NAME}</span>
+    <nav class="footer-links" aria-label="Informazioni">
+      {FOOTER_LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
     <a href={SISTER.href}>{SISTER.name} · {SISTER.tagline} <span aria-hidden="true">↗</span></a>
   </div>
 </footer>

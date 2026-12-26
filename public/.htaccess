@@ -39,6 +39,26 @@ RewriteRule ^$ https://associazioneilnido.it/ [R=301,L,QSD]
 RewriteRule ^(feed|comments/feed|author|wp-content)(/.*)?$ https://associazioneilnido.it/ [R=301,L]
 # WordPress admin and login addresses no longer exist (mostly visited by bots): "gone".
 RewriteRule ^(wp-admin|wp-login\.php|wp-json|xmlrpc\.php|wp-cron\.php)(/.*)?$ - [G,L]
+# Italian addresses of the "Chi siamo" and "Contatti" pages.
+RewriteRule ^chi-siamo/?$ https://associazioneilnido.it/about/ [R=301,L]
+RewriteRule ^contatti/?$ https://associazioneilnido.it/contact/ [R=301,L]
+# AI agents that ask for Markdown get the page's Markdown copy (index.md, written by each build).
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}index.md -f
+RewriteRule ^(.*/)?$ /$1index.md [L]
+</IfModule>
+
+# Tell agents where the summary (llms.txt) and the page's own Markdown copy are. "Vary" keeps caches
+# from mixing up the web page and its Markdown copy.
+AddType "text/markdown; charset=utf-8" .md
+<IfModule mod_headers.c>
+  <FilesMatch "\.md$">
+    Header set Content-Type "text/markdown; charset=utf-8"
+  </FilesMatch>
+  <FilesMatch "^index\.(html|md)$">
+    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", <index.md>; rel=\"alternate\"; type=\"text/markdown\""
+    Header append Vary Accept
+  </FilesMatch>
 </IfModule>
 
 # Security settings sent with every response.
@@ -65,7 +85,7 @@ ExpiresByType text/javascript "access plus 1 day"
 <IfModule mod_headers.c>
 # Pages: browsers may keep a copy but must check for a newer version each time,
 # so an update is seen at once (an unchanged page is not downloaded again).
-<FilesMatch "\.(html|xml)$">
+<FilesMatch "\.(html|xml|md)$">
 Header set Cache-Control "no-cache"
 </FilesMatch>
 # Files in /_astro/ are kept for a year: see public/_astro/.htaccess.

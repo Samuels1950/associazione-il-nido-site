@@ -1,0 +1,25 @@
+---
+// "Contatti". All details come from src/data/site.ts.
+import Base from '../layouts/Base.astro';
+import PageBand from '../components/PageBand.astro';
+import { CONTACT } from '../data/site';
+---
+<Base path="/contact/">
+  <PageBand title="Contatti" />
+  <div class="wrap inner">
+    <div class="prose">
+      <h2>Dove siamo</h2>
+      <p>{CONTACT.street}, 00153 Roma (quartiere Testaccio)</p>
+      <h2>Scrivici o chiamaci</h2>
+      <ul>
+        <li>WhatsApp: <a href={CONTACT.whatsappHref}>{CONTACT.whatsapp}</a> (informazioni e prenotazioni)</li>
+        <li>Telefono: <a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a></li>
+        <li>Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+        <li><a href={CONTACT.facebook}>Facebook</a> · <a href={CONTACT.instagram}>Instagram</a></li>
+      </ul>
+      <h2>Orari</h2>
+      <p>Dal lunedì al sabato, 9.00 – 20.00. Gli orari dei corsi sono nella <a href="/#settimana">settimana al Nido</a>.</p>
+    </div>
+    <iframe class="map" title="Mappa: Via Marmorata 169, Roma" src={CONTACT.mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</Base>

@@ -9,5 +9,8 @@
   },
   "dependencies": {
     "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "turndown": "^7.2.5"
   }
 }

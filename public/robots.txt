@@ -1,3 +1,6 @@
+# Content-Signal: how the content may be used. search = search results; ai-input = AI assistants
+# may read pages to answer a question; ai-train = training AI models.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Sitemap: https://associazioneilnido.it/sitemap.xml

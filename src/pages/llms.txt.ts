@@ -30,6 +30,9 @@ Sito gemello per l'assistenza ostetrica e il parto / Sister site for midwifery c
 - [Home](${abs('/')}): benvenuto e programma settimanale delle attività ("La settimana al Nido"), contatti e mappa.
 - [Nascere in Casa Maternità](${abs('/nascere-in-casa-maternita/')}): che cos'è la casa maternità, chi può partorire lì, come si svolge il parto (naturale, senza interventi farmacologici, strumentali o manuali, in presenza di gravidanza fisiologica), l'assistenza dopo il parto e gli ambienti (ingresso, stanza gialla, stanza azzurra con vasca, stanza rosa, bagno).
 - [Il nostro logo](${abs('/il-nostro-logo/')}): il significato del logo, "l'abbraccio che accoglie".
+- [Chi siamo](${abs('/about/')}): l'associazione, i suoi scopi e le attività. / About the association.
+- [Contatti](${abs('/contact/')}): indirizzo, telefono, WhatsApp, email e orari. / Contact details and opening hours.
+- [Privacy e note legali](${abs('/privacy/')}): dati dell'associazione, privacy e uso del sito. / Privacy and legal notes.
 
 ## La settimana al Nido / Weekly programme
 

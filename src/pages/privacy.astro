@@ -1,0 +1,28 @@
+---
+// "Privacy e note legali". Describes what this site does: no forms, no cookies or analytics of its own, a Google map.
+// Update it if any of that changes. The association's details come from its membership form.
+import Base from '../layouts/Base.astro';
+import PageBand from '../components/PageBand.astro';
+import { CONTACT, LEGAL } from '../data/site';
+---
+<Base path="/privacy/">
+  <PageBand title="Privacy e note legali" />
+  <div class="wrap inner">
+    <div class="prose">
+      <p>Aggiornamento: 26 dicembre 2026</p>
+      <h2>Chi gestisce il sito</h2>
+      <p>{LEGAL.name}<br>Sede legale: {CONTACT.street}, 00153 Roma (RM), Italia<br>Codice fiscale: {LEGAL.taxCode}<br>Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+      <p>L’associazione è titolare del trattamento dei dati personali ai sensi del Regolamento europeo 2016/679 (GDPR).</p>
+      <h2>Quali dati raccoglie il sito</h2>
+      <p>Il sito non ha moduli da compilare né aree riservate, e non usa cookie propri né strumenti di statistica. Come per ogni sito, il server che lo ospita (Hostinger) può registrare dati tecnici di navigazione, come l’indirizzo IP, per il funzionamento e la sicurezza del servizio.</p>
+      <h2>La mappa e i collegamenti esterni</h2>
+      <p>La pagina iniziale e la pagina Contatti mostrano una mappa di Google. Quando la mappa si carica, Google riceve dati come l’indirizzo IP e può usare propri cookie, secondo la <a href="https://policies.google.com/privacy?hl=it">informativa di Google</a>. WhatsApp, Facebook, Instagram e gli altri siti collegati seguono le proprie informative.</p>
+      <h2>Se ci contatti</h2>
+      <p>Se ci scrivi o ci chiami, usiamo i dati che ci dai per risponderti e per organizzare la tua partecipazione alle attività. Chi chiede di diventare socio riceve l’informativa completa con la domanda di iscrizione.</p>
+      <h2>I tuoi diritti</h2>
+      <p>Puoi chiedere di conoscere, correggere, aggiornare o cancellare i tuoi dati, di limitarne l’uso o di opporti, scrivendo all’associazione ai recapiti indicati sopra. Puoi anche presentare un reclamo al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
+      <h2>Note legali</h2>
+      <p>Le informazioni di questo sito descrivono le attività dell’associazione e non sostituiscono il parere del medico o dell’ostetrica. Giorni e orari possono cambiare: contattaci per una conferma.</p>
+    </div>
+  </div>
+</Base>

@@ -18,12 +18,14 @@ Test address: https://static.associazioneilnido.it (hidden from search engines).
 | "Il nostro logo" page | `src/pages/il-nostro-logo.astro` |
 | "Nascere in Casa Maternità" page | `src/pages/nascere-in-casa-maternita.astro` |
 | “Siti gemelli” bar, header and phone menu / footer | `src/components/Header.astro` / `src/components/Footer.astro` |
+| “Chi siamo”, “Contatti”, “Privacy e note legali” pages (footer links in `src/data/site.ts`) | `src/pages/about.astro`, `contact.astro`, `privacy.astro` |
 | Blue title band of the inner pages | `src/components/PageBand.astro` |
 | Head tags (SEO, social previews, structured data) and page frame | `src/layouts/Base.astro` |
 | Structured data (schema.org) for search engines | `src/lib/structured-data.ts` |
 | Styles (fonts, colours, layout) | `src/styles/site.css` |
 | Server settings (caching, security headers), robots.txt | `public/.htaccess`, `public/_astro/.htaccess`, `public/robots.txt` |
-| Summary for AI assistants (copied from the WordPress site; update it when the timetable changes) | `public/llms.txt` |
+| Summary for AI assistants (the timetable updates by itself) | `src/pages/llms.txt.ts` |
+| Markdown copies of the pages for AI agents (written by each build) | `src/integrations/markdown.mjs`, served by `public/.htaccess` |
 
 ### Photos
 

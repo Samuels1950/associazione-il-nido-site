@@ -19,5 +19,26 @@
     "name": "Nascere in casa maternità",
     "ogImage": "/assets/img/casa-cuore.jpg",
     "updated": "2026-12-17"
+  },
+  "/about/": {
+    "title": "Chi siamo | Associazione Il Nido, Testaccio, Roma",
+    "description": "L’Associazione Il Nido è un’associazione senza scopo di lucro a Testaccio, Roma, dal 1997: corsi, incontri e sostegno per la maternità e la prima infanzia.",
+    "name": "Chi siamo",
+    "ogImage": "/assets/img/home-hero.jpg",
+    "updated": "2026-12-26"
+  },
+  "/contact/": {
+    "title": "Contatti e orari | Associazione Il Nido, Testaccio, Roma",
+    "description": "Indirizzo, telefono, WhatsApp, email e orari dell’Associazione Il Nido: via Marmorata 169, 00153 Roma, quartiere Testaccio.",
+    "name": "Contatti",
+    "ogImage": "/assets/img/home-hero.jpg",
+    "updated": "2026-12-26"
+  },
+  "/privacy/": {
+    "title": "Privacy e note legali | Associazione Il Nido, Roma",
+    "description": "Informativa sulla privacy e note legali del sito associazioneilnido.it, dell’Associazione Il Nido, via Marmorata 169, Roma.",
+    "name": "Privacy e note legali",
+    "ogImage": "/assets/img/home-hero.jpg",
+    "updated": "2026-12-26"
   }
 }
