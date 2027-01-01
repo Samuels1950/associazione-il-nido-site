@@ -15,6 +15,7 @@ Test address: https://static.associazioneilnido.it (hidden from search engines).
 | Address, email, phone, WhatsApp, Facebook, map, menu, link to the sister site | `src/data/site.ts` |
 | A page's title, description and social-preview photo | `src/data/pages.json` |
 | Homepage: hero, timetable ("La settimana al Nido"), flyers, casa maternità photos, contact block | `src/pages/index.astro` |
+| 30th anniversary band on the homepage (shown in 2027 only, then disappears by itself) | `src/pages/index.astro`, `.anniversary` in `src/styles/site.css`, `src/scripts/site.js` |
 | "Il nostro logo" page | `src/pages/il-nostro-logo.astro` |
 | "Nascere in Casa Maternità" page | `src/pages/nascere-in-casa-maternita.astro` |
 | “Siti gemelli” bar, header and phone menu / footer | `src/components/Header.astro` / `src/components/Footer.astro` |

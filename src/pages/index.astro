@@ -23,6 +23,10 @@ const flyers = [
   ['gallery-musica.webp', 'Locandina: Musicalità'],
 ];
 
+// 30th anniversary band (1997–2027), shown during 2027 only. The 1 January rebuild leaves it out;
+// src/scripts/site.js also hides it from 2028, in case that rebuild does not run.
+const anniversary = new Date().getFullYear() === 2027;
+
 const rooms = [
   ['casa-ingresso.webp', 'L’ingresso'],
   ['casa-stanza-azzurra-1.webp', 'La stanza azzurra'],
@@ -47,6 +51,18 @@ const rooms = [
       </div>
     </div>
   </section>
+
+  {anniversary && (
+    <section class="anniversary" aria-label="Trent’anni del Nido">
+      <div class="wrap">
+        <span class="year">1997</span>
+        <span class="rule" aria-hidden="true"></span>
+        <p><strong>Da trent’anni, un abbraccio che accoglie.</strong> Grazie a tutte le famiglie del Nido.</p>
+        <span class="rule rule-2" aria-hidden="true"></span>
+        <span class="year">2027</span>
+      </div>
+    </section>
+  )}
 
   <section class="week" id="settimana" aria-labelledby="settimana-title">
     <div class="wrap">

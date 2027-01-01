@@ -80,6 +80,14 @@ h2 { font-size: clamp(1.75rem, 3vw, 2.125rem); }
 .hero-photo { flex: 1 1 420px; min-width: 0; min-height: 420px; position: relative; }
 .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
+/* Homepage: 30th anniversary band (2027 only) */
+.anniversary { background: #FCF1D8; padding: 52px 0; }
+.anniversary .wrap { display: flex; align-items: center; justify-content: center; gap: 28px; }
+.anniversary p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.45; color: var(--navy); text-align: center; text-wrap: balance; }
+.anniversary strong { display: block; font-style: normal; font-weight: 600; font-size: 34px; line-height: 1.25; margin-bottom: 8px; }
+.anniversary .year { font-family: var(--serif); font-weight: 600; font-size: 32px; line-height: 1; color: var(--blue); }
+.anniversary .rule { flex: 1; height: 3px; border-radius: 2px; background: var(--yellow); }
+
 /* Homepage: week */
 .week { background: var(--ice); padding: 72px 0; }
 .week .note { color: #4d5d66; margin: 0 0 32px; }
@@ -174,6 +182,11 @@ h2 { font-size: clamp(1.75rem, 3vw, 2.125rem); }
   .site-menu a[aria-current="page"] { border-bottom-color: rgba(255, 255, 255, .1); color: var(--sky); }
   .week-grid, .rooms, .flyers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .courses { grid-template-columns: 1fr; }
+  .anniversary { padding: 40px 0; }
+  .anniversary .wrap { flex-wrap: wrap; gap: 20px 14px; }
+  .anniversary p { order: 1; flex-basis: 100%; font-size: 20px; }
+  .anniversary strong, .anniversary .year { font-size: 28px; }
+  .anniversary .rule-2 { display: none; }
 }
 @media (max-width: 767px) {
   .hero-text { padding: 48px 0 40px; }

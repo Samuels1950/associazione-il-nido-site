@@ -8,3 +8,9 @@ if (toggle && menu) {
     menu.classList.toggle('open', open);
   });
 }
+
+// The 30th anniversary band belongs to 2027: hide it afterwards even if the site was not rebuilt.
+if (new Date().getFullYear() > 2027) {
+  const band = document.querySelector('.anniversary');
+  if (band) band.hidden = true;
+}
