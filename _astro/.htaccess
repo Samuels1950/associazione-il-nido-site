@@ -1,0 +1,5 @@
+# Every file in /_astro/ has a fingerprint in its name that changes whenever the file changes,
+# so browsers can keep it for a year without ever showing an outdated version.
+<IfModule mod_headers.c>
+Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>
